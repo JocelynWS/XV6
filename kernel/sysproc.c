@@ -116,3 +116,10 @@ sys_hello(void)
   printf("kernel: hello() called by pid %d (running in kernel)\n", p->pid);
   return 0; // return value visible to the user caller
 }
+
+uint64
+sys_procinfo(void)
+{
+  // Your code will go here.
+  return 0; // Return 0 for success.
+}
