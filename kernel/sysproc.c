@@ -107,3 +107,12 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+uint64
+sys_hello(void)
+{
+  struct proc *p = myproc();
+  // A kernel-side message - printed with cprintf (runs in kernel)
+  printf("kernel: hello() called by pid %d (running in kernel)\n", p->pid);
+  return 0; // return value visible to the user caller
+}
