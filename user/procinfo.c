@@ -7,6 +7,6 @@ main(void)
 {
   printf("user: calling procinfo() syscall\n");
   procinfo();
-  printf("user: procinfo() returned to hoang ha 20233847\n");
+  printf("user: procinfo() returned to ha lan 20233861\n");
   exit(0);
 }

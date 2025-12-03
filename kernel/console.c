@@ -22,6 +22,11 @@
 #include "defs.h"
 #include "proc.h"
 
+// Debug shell state
+static int debug_mode = 0;
+static char debug_cmd[128];
+static int debug_cmd_idx = 0;
+
 #define BACKSPACE 0x100
 #define C(x)  ((x)-'@')  // Control-x
 
@@ -136,10 +141,62 @@ consoleread(int user_dst, uint64 dst, int n)
 // do erase/kill processing, append to cons.buf,
 // wake up consoleread() if a whole line has arrived.
 //
+
+// Handle debug shell input
+void
+debug_shell_process(char c)
+{
+  if(c == '\n' || c == '\r') {
+    debug_cmd[debug_cmd_idx] = 0;
+    consputc('\n');
+    debug_execute(debug_cmd);
+    debug_cmd_idx = 0;
+    printf("kdb> ");
+    return;
+  }
+  
+  if(c == '\b' || c == 0x7f) {
+    if(debug_cmd_idx > 0) {
+      debug_cmd_idx--;
+      consputc('\b');
+    }
+    return;
+  }
+  
+  if(debug_cmd_idx < sizeof(debug_cmd) - 1) {
+    debug_cmd[debug_cmd_idx++] = c;
+    consputc(c);
+  }
+}
+
 void
 consoleintr(int c)
 {
   acquire(&cons.lock);
+
+  // Check for Ctrl+P: Toggle debug mode
+  if(c == ('P' & 0x1f)) {
+    debug_mode = !debug_mode;
+    
+    if(debug_mode) {
+      printf("\n[Kernel Debug Shell]\n");
+      printf("Type 'help' for commands\n");
+      printf("kdb> ");
+      debug_cmd_idx = 0;
+    } else {
+      printf("\n[Exiting Debug Shell]\n");
+    }
+    
+    release(&cons.lock);
+    return;
+  }
+
+  // If in debug mode, route to debug handler
+  if(debug_mode) {
+    debug_shell_process(c);
+    release(&cons.lock);
+    return;
+  }
 
   switch(c){
   case C('P'):  // Print process list.
