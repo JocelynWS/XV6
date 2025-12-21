@@ -211,6 +211,15 @@ devintr()
   } else if(scause == 0x8000000000000005L){
     // timer interrupt.
     clockintr();
+    extern void take_all_snapshots(void);
+    static int snap_counter = 0;
+    
+    // Take snapshot every 10 ticks (1 second)
+    if(++snap_counter >= 10) {
+      take_all_snapshots();
+      snap_counter = 0;
+    }
+
     return 2;
   } else {
     return 0;

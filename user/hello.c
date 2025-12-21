@@ -10,6 +10,6 @@ main(void)
   // call kernel-side hello
   hello();
   // We can also print from user side if desired
-  printf("user: hello() returned, back in user mode Tran Nguyen Ha Lan 20233861\n");
+  printf("user: hello() returned, back in user mode Ha Lan 20233861\n");
   exit(0);
 }

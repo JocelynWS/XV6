@@ -22,6 +22,10 @@ void            consoleinit(void);
 void            consoleintr(int);
 void            consputc(int);
 void            debug_execute(char*);
+<<<<<<< HEAD
+=======
+void            take_all_snapshots(void);
+>>>>>>> 73a764a (update snapshots)
 
 // exec.c
 int             kexec(char*, char**);
