@@ -7,8 +7,7 @@
 #include "proc.h"
 #include "defs.h"
 
-<<<<<<< HEAD
-=======
+
 struct process_snapshot {
   uint64 timestamp;      // When snapshot taken (ticks)
   int pid;              // Process ID
@@ -24,10 +23,6 @@ static int snapshot_idx = 0;
 
 extern uint ticks;  // Timer ticks from kernel
 
-extern struct proc proc[NPROC];
-extern char end[];
-
->>>>>>> 73a764a (update snapshots)
 // External symbols
 extern struct proc proc[NPROC];
 extern char end[];
@@ -44,8 +39,7 @@ atoi(const char *s)
   return n;
 }
 
-<<<<<<< HEAD
-=======
+
 uint32
 calculate_checksum(struct proc *p)
 {
@@ -86,7 +80,6 @@ take_all_snapshots(void)
   }
 }
 
->>>>>>> 73a764a (update snapshots)
 // Command: help
 void
 cmd_help(void)
@@ -96,12 +89,10 @@ cmd_help(void)
   printf("  ps         - List all processes\n");
   printf("  proc <pid> - Show process details\n");
   printf("  mem        - Show memory stats\n");
-<<<<<<< HEAD
-=======
+
   printf("  snapshot   - Take snapshot now\n"); 
   printf("  snapshots [pid] - List all snapshots\n");
   printf("  compare <id1> <id2> - Compare two snapshots\n");
->>>>>>> 73a764a (update snapshots)
   printf("  exit       - Exit (or press Ctrl+P)\n\n");
 }
 
@@ -170,8 +161,7 @@ cmd_mem(void)
   printf("\n");
 }
 
-<<<<<<< HEAD
-=======
+
 void
 cmd_snapshots(int pid)
 {
@@ -326,7 +316,6 @@ cmd_compare(int id1, int id2)
   printf("\n");
 }
 
->>>>>>> 73a764a (update snapshots)
 // Main command executor
 void
 debug_execute(char *cmd)
@@ -349,13 +338,11 @@ debug_execute(char *cmd)
   else if(strcmp(cmd, "mem") == 0) {
     cmd_mem();
   }
-<<<<<<< HEAD
-=======
+
   else if(strcmp(cmd, "snapshot") == 0) {           // ← THÊM BLOCK NÀY
     take_all_snapshots();
     printf("\nSnapshot taken! Use 'snapshots' to view.\n\n");
   }
->>>>>>> 73a764a (update snapshots)
   else if(strcmp(cmd, "exit") == 0) {
     printf("\nPress Ctrl+P to exit debug shell\n\n");
   }
@@ -370,8 +357,7 @@ debug_execute(char *cmd)
       printf("\nUsage: proc <pid>\n\n");
     }
   }
-<<<<<<< HEAD
-=======
+
   else if(strcmp(cmd, "snapshots") == 0) {
     cmd_snapshots(0);  // Show all
   }
@@ -411,13 +397,11 @@ debug_execute(char *cmd)
       printf("Example: compare 5 10\n\n");
     }
   }
->>>>>>> 73a764a (update snapshots)
+
   else {
     printf("\nUnknown command: %s\n", cmd);
     printf("Type 'help' for commands\n\n");
   }
-<<<<<<< HEAD
+
+
 }
-=======
-}
->>>>>>> 73a764a (update snapshots)
