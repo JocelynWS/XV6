@@ -25,6 +25,9 @@ void            debug_execute(char*);
 
 void            take_all_snapshots(void);
 
+int             kdb_is_active(void);      
+void            kdb_set_active(int); 
+
 
 // exec.c
 int             kexec(char*, char**);

@@ -8,6 +8,22 @@
 #include "defs.h"
 
 
+// Flag để track KDB state
+static int kdb_active = 0;
+
+int
+kdb_is_active(void)
+{
+  return kdb_active;
+}
+
+void
+kdb_set_active(int active)
+{
+  kdb_active = active;
+}
+
+
 struct process_snapshot {
   uint64 timestamp;      // When snapshot taken (ticks)
   int pid;              // Process ID
@@ -211,6 +227,11 @@ cmd_snapshots(int pid)
 void
 cmd_compare(int id1, int id2)
 {
+  // ===== DEBUG OUTPUT =====
+  printf("\n========== DEBUG INFO ==========\n");
+  printf("Comparing snapshot #%d with #%d\n", id1, id2);
+  printf("================================\n");
+  
   // Validate IDs
   if(id1 >= MAX_SNAPSHOTS || id2 >= MAX_SNAPSHOTS || id1 < 0 || id2 < 0) {
     printf("\nInvalid snapshot IDs (must be 0-%d)\n", MAX_SNAPSHOTS-1);
@@ -220,6 +241,22 @@ cmd_compare(int id1, int id2)
   
   struct process_snapshot *s1 = &snapshots[id1];
   struct process_snapshot *s2 = &snapshots[id2];
+  
+  // ===== DEBUG: Show what we retrieved =====
+  printf("\nSnapshot #%d data:\n", id1);
+  printf("  - PID:       %d\n", s1->pid);
+  printf("  - Name:      %s\n", s1->name);
+  printf("  - Timestamp: %d\n", (int)s1->timestamp);
+  printf("  - State:     %d\n", s1->state);
+  printf("  - Size:      %ld KB\n", s1->sz / 1024);
+  
+  printf("\nSnapshot #%d data:\n", id2);
+  printf("  - PID:       %d\n", s2->pid);
+  printf("  - Name:      %s\n", s2->name);
+  printf("  - Timestamp: %d\n", (int)s2->timestamp);
+  printf("  - State:     %d\n", s2->state);
+  printf("  - Size:      %ld KB\n", s2->sz / 1024);
+  printf("================================\n\n");
   
   // Check if snapshots exist
   if(s1->timestamp == 0 || s2->timestamp == 0) {
@@ -287,10 +324,7 @@ cmd_compare(int id1, int id2)
   printf("\n");
   
   // Memory Checksum (detect modifications)
-  printf("  Memory Hash:    0x");
-  printf("%x", s1->checksum);
-  printf(" -> 0x");
-  printf("%x", s2->checksum);
+  printf("  Memory Hash:    0x%x -> 0x%x", s1->checksum, s2->checksum);
   
   if(s2->checksum != s1->checksum) {
     printf(" (modified)");

@@ -176,14 +176,17 @@ consoleintr(int c)
 
   // Check for Ctrl+P: Toggle debug mode
   if(c == ('P' & 0x1f)) {
+    extern void kdb_set_active(int);
     debug_mode = !debug_mode;
     
     if(debug_mode) {
+      kdb_set_active(1);
       printf("\n[Kernel Debug Shell]\n");
       printf("Type 'help' for commands\n");
       printf("kdb> ");
       debug_cmd_idx = 0;
     } else {
+      kdb_set_active(0);
       printf("\n[Exiting Debug Shell]\n");
     }
     

@@ -211,12 +211,16 @@ devintr()
   } else if(scause == 0x8000000000000005L){
     // timer interrupt.
     clockintr();
+    
     extern void take_all_snapshots(void);
+    extern int kdb_is_active(void);        // ← THÊM
     static int snap_counter = 0;
     
-    // Take snapshot every 10 ticks (1 second)
+    // Take snapshot every 10 ticks - nhưng KHÔNG khi đang trong KDB
     if(++snap_counter >= 10) {
-      take_all_snapshots();
+      if(!kdb_is_active()) {               // ← THÊM check
+        take_all_snapshots();
+      }
       snap_counter = 0;
     }
 

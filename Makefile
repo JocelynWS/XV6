@@ -145,6 +145,8 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_hello\
 	$U/_procinfo\
+	$U/_slowtest\
+	
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
