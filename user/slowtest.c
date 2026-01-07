@@ -5,9 +5,8 @@
 int main(void) {
     printf("Process %d starting...\n", getpid());
     
-    // Loop nhiều lần, sleep ngắn
+
     for (int i = 0; i < 100; i++) {
-        // Busy work - tính toán để burn CPU
         int sum = 0;
         for (int j = 0; j < 10000; j++) {
             sum += j;
@@ -17,7 +16,7 @@ int main(void) {
             printf("PID %d: iteration %d (sum=%d)\n", getpid(), i, sum);
         }
         
-        sleep(1);  // Chỉ sleep 0.1 giây
+        sleep(1); 
     }
     
     printf("Process %d done\n", getpid());
